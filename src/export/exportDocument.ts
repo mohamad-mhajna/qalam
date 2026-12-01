@@ -62,9 +62,10 @@ export async function exportPdf(doc: DocumentLayout, settings: DocumentSettings,
   pdf.setProperties({ title: 'Qalam handwriting', creator: 'Qalam' })
   for (let i = 0; i < pageCount(doc); i++) {
     if (i > 0) pdf.addPage('a4', 'portrait')
-    const canvas = renderPage(doc, i, settings, scale)
-    // JPEG keeps a multi-page document small; paper texture hides any artefacts.
-    pdf.addImage(canvas, 'JPEG', 0, 0, PAGE_WIDTH_MM, PAGE_HEIGHT_MM, undefined, 'FAST')
+    // Encode JPEG ourselves: handing jsPDF the canvas embeds a much larger image.
+    // Quality 0.9 keeps ink edges clean while keeping a page to a few hundred KB.
+    const jpeg = renderPage(doc, i, settings, scale).toDataURL('image/jpeg', 0.9)
+    pdf.addImage(jpeg, 'JPEG', 0, 0, PAGE_WIDTH_MM, PAGE_HEIGHT_MM)
   }
   download(pdf.output('blob'), 'qalam.pdf')
 }
