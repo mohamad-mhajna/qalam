@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_SETTINGS } from './defaults'
-import { layoutDocument } from './layout'
+import { layoutDocument, MIN_WORD_GAP_EM } from './layout'
 import type { DocumentSettings } from './settings'
 import { fakeSource } from './testing'
 
@@ -59,6 +59,22 @@ describe('layoutDocument — direction', () => {
     const pieces = layout('a ב').pages[0].lines[0].pieces
     const fonts = Object.fromEntries(pieces.filter((p) => !p.isSpace).map((p) => [p.text, p.fontId]))
     expect(fonts).toEqual({ a: calm.typography.fonts.latin, ב: calm.typography.fonts.hebrew })
+  })
+})
+
+describe('layoutDocument — word spacing', () => {
+  const noisy: DocumentSettings = {
+    ...DEFAULT_SETTINGS,
+    realism: { ...DEFAULT_SETTINGS.realism, spacingVariation: 1 },
+  }
+  // A font whose space is far narrower than its letters, like many handwriting fonts.
+  const narrowSpace = { ...fakeSource, measure: (t: string, size: number) => (t === ' ' ? size * 0.1 : fakeSource.measure(t, size)) }
+
+  it('keeps word gaps clearly wider than a cramped font space, even at max variation', () => {
+    const doc = layoutDocument('שלום עולם זה כתב היד שלי '.repeat(4), noisy, () => narrowSpace)
+    const gaps = doc.pages[0].lines.flatMap((l) => l.pieces.filter((p) => p.isSpace).map((p) => p.advance / doc.geometry.fontSize))
+    expect(gaps.length).toBeGreaterThan(5)
+    for (const g of gaps) expect(g).toBeGreaterThanOrEqual(MIN_WORD_GAP_EM * 0.8 - 1e-9)
   })
 })
 

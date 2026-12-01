@@ -55,6 +55,10 @@ export interface DocumentLayout {
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 const TAB_SPACES = 4
+/** Narrowest gap between words, as a fraction of the (scaled) font size. */
+export const MIN_WORD_GAP_EM = 0.5
+/** How much the spacing slider can widen or narrow a word gap, at most. */
+const WORD_GAP_VARIATION = 0.2
 
 interface Token {
   pieces: Piece[]
@@ -131,9 +135,12 @@ export function itemizeParagraph(
       const fontId = settings.typography.fonts[paragraphScript]
       const jitter = pieceJitter(settings.realism, paragraphIndex, index)
       const source = getSource(fontId)
-      const base = source.measure(' ', fontSize * source.metrics.scale)
+      const size = fontSize * source.metrics.scale
+      // Fonts' space glyphs are tuned for print and read as cramped in
+      // handwriting, where words sit about a letter's width apart.
+      const base = Math.max(source.measure(' ', size), size * MIN_WORD_GAP_EM)
       const count = segment === '\t' ? TAB_SPACES : 1
-      const width = base * count * (1 + (jitter.spacing / REALISM_LIMITS.spacing) * 0.35)
+      const width = base * count * (1 + (jitter.spacing / REALISM_LIMITS.spacing) * WORD_GAP_VARIATION)
       const piece: Piece = {
         text: ' ',
         script: paragraphScript,
@@ -142,7 +149,7 @@ export function itemizeParagraph(
         isSpace: true,
         drawRtl: false,
         glyphWidth: 0,
-        advance: Math.max(base * 0.5, width),
+        advance: Math.max(base * (1 - WORD_GAP_VARIATION), width),
         jitter: NO_JITTER,
       }
       tokens.push({ pieces: [piece], width: piece.advance, isSpace: true })

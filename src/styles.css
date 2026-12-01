@@ -459,6 +459,15 @@ input[type='color'] {
   textarea {
     min-height: 130px;
   }
+  /* iOS Safari zooms into any field under 16px when it gets focus, and stays zoomed. */
+  textarea,
+  input[type='text'],
+  select {
+    font-size: 16px;
+  }
+  .topbar select {
+    max-width: 110px;
+  }
   .topbar {
     padding: 8px 12px;
   }
