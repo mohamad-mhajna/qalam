@@ -2,7 +2,10 @@ import type { Dispatch } from 'react'
 import type { Action } from '../app/state'
 import { INK_PRESETS } from '../engine/defaults'
 import type { DocumentSettings, PaperStyle, RealismSettings } from '../engine/settings'
+import type { Script } from '../engine/script'
 import { fontsForScript } from '../fonts/catalog'
+import { resolveFonts } from '../fonts/resolveFonts'
+import { useHandwriting } from '../handwriting/store/useHandwriting'
 import { useI18n } from '../i18n/context'
 import { percent } from './format'
 import { Section, Segmented, Select, Slider, Toggle } from './ui'
@@ -10,14 +13,18 @@ import { Section, Segmented, Select, Slider, Toggle } from './ui'
 interface Props {
   settings: DocumentSettings
   dispatch: Dispatch<Action>
+  onOpenHandwriting: () => void
 }
-
-const fontOptions = (script: 'latin' | 'hebrew') => fontsForScript(script).map((f) => ({ value: f.id, label: f.label }))
 
 const randomSeed = () => Math.random().toString(36).slice(2, 8)
 
-export function Controls({ settings, dispatch }: Props) {
+export function Controls({ settings, dispatch, onOpenHandwriting }: Props) {
   const { t } = useI18n()
+  const { sets } = useHandwriting()
+  const fontOptions = (script: Script) => [
+    { group: t('myHandwriting'), options: sets.filter((s) => s.partialScripts.includes(script)).map((s) => ({ value: s.fontId, label: `✍️ ${s.name}` })) },
+    { group: t('bundledFonts'), options: fontsForScript(script).map((f) => ({ value: f.id, label: f.label })) },
+  ]
   const { realism, paper, typography, ink } = settings
   const mm = (v: number) => `${v} ${t('mm')}`
   const setRealism = (patch: Partial<RealismSettings>) => dispatch({ type: 'setRealism', patch })
@@ -36,16 +43,19 @@ export function Controls({ settings, dispatch }: Props) {
       <Section title={t('sectionFonts')}>
         <Select
           label={t('fontLatin')}
-          value={typography.fonts.latin}
+          value={resolveFonts(typography.fonts).latin}
           options={fontOptions('latin')}
           onChange={(fontId) => dispatch({ type: 'setFont', script: 'latin', fontId })}
         />
         <Select
           label={t('fontHebrew')}
-          value={typography.fonts.hebrew}
+          value={resolveFonts(typography.fonts).hebrew}
           options={fontOptions('hebrew')}
           onChange={(fontId) => dispatch({ type: 'setFont', script: 'hebrew', fontId })}
         />
+        <button type="button" className="btn hw-open" onClick={onOpenHandwriting}>
+          ✍️ {t('hwOpen')}
+        </button>
         <Slider
           label={t('textSize')}
           value={typography.sizeRatio}

@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useState, type Dispatch } from 'react'
 import { Controls } from '../components/Controls'
 import { ExportDialog } from '../components/ExportDialog'
+import { HandwritingDialog } from '../components/handwriting/HandwritingDialog'
 import { Preview } from '../components/Preview'
 import { UI_LANGUAGES, useI18n, type UiLanguage } from '../i18n/context'
 import { I18nProvider } from '../i18n/I18nProvider'
@@ -22,8 +23,9 @@ export function App() {
 
 function Workspace({ state, dispatch }: { state: AppState; dispatch: Dispatch<Action> }) {
   const { t } = useI18n()
-  const { layout } = useDocumentLayout(state.text, state.settings)
+  const { layout, settings: effectiveSettings } = useDocumentLayout(state.text, state.settings)
   const [exportOpen, setExportOpen] = useState(false)
+  const [handwritingOpen, setHandwritingOpen] = useState(false)
 
   return (
     <div className="app">
@@ -68,10 +70,10 @@ function Workspace({ state, dispatch }: { state: AppState; dispatch: Dispatch<Ac
               rows={9}
             />
           </div>
-          <Controls settings={state.settings} dispatch={dispatch} />
+          <Controls settings={state.settings} dispatch={dispatch} onOpenHandwriting={() => setHandwritingOpen(true)} />
         </aside>
         <section className="preview" aria-label={t('preview')}>
-          <Preview layout={layout} settings={state.settings} />
+          <Preview layout={layout} settings={effectiveSettings} />
         </section>
       </main>
 
@@ -85,7 +87,16 @@ function Workspace({ state, dispatch }: { state: AppState; dispatch: Dispatch<Ac
         open={exportOpen}
         onClose={() => setExportOpen(false)}
         layout={layout}
-        settings={state.settings}
+        settings={effectiveSettings}
+      />
+
+      <HandwritingDialog
+        open={handwritingOpen}
+        onClose={() => setHandwritingOpen(false)}
+        onUse={(set) => {
+          const scripts = set.scripts.length > 0 ? set.scripts : set.partialScripts
+          for (const script of scripts) dispatch({ type: 'setFont', script, fontId: set.fontId })
+        }}
       />
     </div>
   )

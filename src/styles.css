@@ -471,3 +471,216 @@ input[type='color'] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- handwriting wizard ---------- */
+.hw-open {
+  align-self: stretch;
+}
+.hw-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0 20px 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.hw-dialog::backdrop {
+  background: rgb(15 18 25 / 0.45);
+}
+.hw-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 8px;
+  background: var(--surface);
+}
+.hw-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.hw-intro {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+.hw-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.hw-step h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.hw-step .hint {
+  margin: 0;
+  font-size: 0.86rem;
+}
+.hw-sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.hw-upload {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+label.btn {
+  display: inline-flex;
+  align-items: center;
+}
+/* The camera shortcut only makes sense on touch devices. */
+@media (hover: hover) and (pointer: fine) {
+  .hw-camera {
+    display: none !important;
+  }
+}
+.hw-status {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+.hw-status .ok {
+  color: #1d7a3a;
+}
+.hw-status .error,
+.error-text {
+  color: #b42318;
+}
+.error-text {
+  margin: 0;
+  font-size: 0.86rem;
+}
+.glyph-grid {
+  --glyph-baseline: 54px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+.glyph-tile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.glyph-face {
+  position: relative;
+  height: 76px;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, transparent calc(var(--glyph-baseline) - 1px), var(--rule) calc(var(--glyph-baseline) - 1px), var(--rule) var(--glyph-baseline), transparent var(--glyph-baseline));
+  cursor: pointer;
+  overflow: hidden;
+}
+.glyph-face img {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  filter: var(--glyph-filter, none);
+}
+[dir='rtl'] .glyph-face img {
+  transform: translateX(50%);
+}
+.glyph-char {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 5px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.glyph-tile.removed .glyph-face img {
+  opacity: 0.15;
+}
+.glyph-tile.removed .glyph-face::after {
+  content: '';
+  position: absolute;
+  inset: 50% 8px auto;
+  border-top: 2px solid #b42318;
+  transform: rotate(-20deg);
+}
+.glyph-nudge {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+.glyph-nudge button {
+  flex: 1;
+  border: 0;
+  background: var(--surface);
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.glyph-nudge button + button {
+  border-inline-start: 1px solid var(--border);
+}
+.glyph-nudge button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.hw-save-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+.hw-save-row input[type='text'] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.hw-saved {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hw-saved li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.hw-saved-name small {
+  color: var(--muted);
+}
+.hw-saved-actions {
+  display: flex;
+  gap: 6px;
+}
+.btn.danger {
+  color: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  /* Glyph masks are black ink; show them light on the dark paper tiles. */
+  .glyph-grid {
+    --glyph-filter: invert(1);
+  }
+}
+@media (max-width: 560px) {
+  .hw-dialog {
+    padding: 0 14px 14px;
+  }
+  .hw-save-row {
+    grid-template-columns: 1fr;
+  }
+}

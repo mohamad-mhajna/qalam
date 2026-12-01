@@ -66,24 +66,38 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
   )
 }
 
+type Option = { value: string; label: string }
+
 interface SelectProps {
   label: string
   value: string
-  options: ReadonlyArray<{ value: string; label: string }>
+  /** Flat options, or labelled groups (empty groups are skipped). */
+  options: ReadonlyArray<Option> | ReadonlyArray<{ group: string; options: ReadonlyArray<Option> }>
   onChange: (value: string) => void
 }
 
 export function Select({ label, value, options, onChange }: SelectProps) {
   const id = useId()
+  const renderOption = (o: Option) => (
+    <option key={o.value} value={o.value}>
+      {o.label}
+    </option>
+  )
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
+        {options.map((o) =>
+          'group' in o ? (
+            o.options.length > 0 && (
+              <optgroup key={o.group} label={o.group}>
+                {o.options.map(renderOption)}
+              </optgroup>
+            )
+          ) : (
+            renderOption(o)
+          ),
+        )}
       </select>
     </div>
   )
