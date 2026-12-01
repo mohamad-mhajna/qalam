@@ -37,5 +37,13 @@
   },
   "description": "Turn typed text into realistic handwriting — Hebrew & English, in the browser.",
   "author": "Mohamad Mahajna",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohamad-mhajna/qalam.git"
+  },
+  "homepage": "https://mohamad-mhajna.github.io/qalam/"
 }
