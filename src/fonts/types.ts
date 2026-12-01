@@ -20,8 +20,12 @@ export interface GlyphSource {
   readonly metrics: FontMetrics
   /** Advance width of `text` at `sizePx`. */
   measure(text: string, sizePx: number): number
-  /** Draws `text` with its left edge at `x` and alphabetic baseline at `y`. */
-  draw(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, sizePx: number): void
+  /**
+   * Draws `text` with its left edge at `x` and alphabetic baseline at `y`.
+   * `variant` (0..1, seeded) lets sources with several drawings of a letter
+   * pick one; fonts ignore it.
+   */
+  draw(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, sizePx: number, variant?: number): void
 }
 
 export interface FontMetrics {

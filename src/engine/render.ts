@@ -41,11 +41,11 @@ export function drawPage(
       ctx.rotate(jitter.rotation)
       ctx.direction = piece.drawRtl ? 'rtl' : 'ltr'
       ctx.globalAlpha = jitter.alpha
-      source.draw(ctx, piece.text, -piece.glyphWidth / 2, 0, size)
+      source.draw(ctx, piece.text, -piece.glyphWidth / 2, 0, size, jitter.variant)
       // A faint second pass, nudged by a fraction of a pixel, imitates ink
       // pooling along the stroke the way a real pen does.
       ctx.globalAlpha = jitter.alpha * 0.25
-      source.draw(ctx, piece.text, -piece.glyphWidth / 2 + 0.35, 0.25, size)
+      source.draw(ctx, piece.text, -piece.glyphWidth / 2 + 0.35, 0.25, size, jitter.variant)
       ctx.restore()
     }
   }

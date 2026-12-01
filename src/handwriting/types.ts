@@ -15,18 +15,26 @@ export interface SheetDefinition {
   slots: TemplateSlot[]
 }
 
-/** A glyph as cut out of a photo, before normalisation. Distances in millimetres. */
-export interface ScannedGlyph {
+/** Measurements of a glyph cut out of a photo, before normalisation. Millimetres. */
+export interface ScannedMetrics {
   char: string
   form?: TemplateSlot['form']
-  /** Alpha mask, row-major, 0..255. */
-  mask: Uint8ClampedArray
-  maskWidth: number
-  maskHeight: number
   widthMm: number
   heightMm: number
   /** Distance from the printed baseline guide down to the bottom of the ink (negative = above). */
   bottomBelowGuideMm: number
+}
+
+export interface ScannedGlyph extends ScannedMetrics {
+  /** Alpha mask, row-major, 0..255. */
+  mask: Uint8ClampedArray
+  maskWidth: number
+  maskHeight: number
+}
+
+/** What the scan worker hands back: measurements plus the ink as a PNG. */
+export interface ScannedPngGlyph extends ScannedMetrics {
+  png: Blob
 }
 
 /** A stored, size-normalised glyph. Distances in em (1 em = the font size). */

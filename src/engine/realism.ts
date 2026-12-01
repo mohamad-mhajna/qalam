@@ -13,6 +13,8 @@ export interface Jitter {
   spacing: number
   /** Ink opacity, 0..1. */
   alpha: number
+  /** 0..1, picks between several drawings of the same letter (custom handwriting). */
+  variant: number
 }
 
 /** Upper bounds reached when a slider is at 100%. */
@@ -24,7 +26,7 @@ export const REALISM_LIMITS = {
   inkFade: 0.4,
 } as const
 
-export const NO_JITTER: Jitter = { rotation: 0, dy: 0, scale: 1, spacing: 0, alpha: 1 }
+export const NO_JITTER: Jitter = { rotation: 0, dy: 0, scale: 1, spacing: 0, alpha: 1, variant: 0 }
 
 /**
  * Jitter for one piece, keyed by its position in the source text so that it is
@@ -38,6 +40,8 @@ export function pieceJitter(r: RealismSettings, paragraph: number, offset: numbe
     scale: 1 + rng.soft() * r.sizeVariation * REALISM_LIMITS.size,
     spacing: rng.soft() * r.spacingVariation * REALISM_LIMITS.spacing,
     alpha: 1 - rng.next() * r.inkVariation * REALISM_LIMITS.inkFade,
+    // Drawn last so adding it didn't change any existing seed's output.
+    variant: rng.next(),
   }
 }
 
