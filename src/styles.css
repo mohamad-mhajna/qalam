@@ -118,7 +118,7 @@ textarea {
 .workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(320px, 420px) 1fr;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
   gap: 20px;
   padding: 20px;
   align-items: start;
@@ -136,6 +136,11 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+.text-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .text-label {
   font-weight: 600;
@@ -186,13 +191,14 @@ summary:focus-visible {
   content: '';
   width: 8px;
   height: 8px;
-  border-inline-end: 2px solid var(--muted);
-  border-block-end: 2px solid var(--muted);
-  transform: rotate(45deg);
+  /* physical sides on purpose: the chevron points down/up in both LTR and RTL */
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
   transition: transform 0.15s;
 }
 .section[open] summary::after {
-  transform: rotate(-135deg);
+  transform: translateY(2px) rotate(-135deg);
 }
 .section-body {
   display: flex;
@@ -424,15 +430,34 @@ input[type='color'] {
 
 /* ---------- mobile ---------- */
 @media (max-width: 860px) {
+  /* Phone order: text → preview → controls, so the result is right under the input. */
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 12px;
     gap: 12px;
   }
   .editor {
-    position: static;
-    max-height: none;
-    overflow: visible;
+    display: contents;
+  }
+  .text-input,
+  .controls {
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .text-input {
+    order: 1;
+  }
+  .preview {
+    order: 2;
+  }
+  .controls {
+    order: 3;
+  }
+  textarea {
+    min-height: 130px;
   }
   .topbar {
     padding: 8px 12px;

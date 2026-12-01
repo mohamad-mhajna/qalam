@@ -55,17 +55,19 @@ function Workspace({ state, dispatch }: { state: AppState; dispatch: Dispatch<Ac
 
       <main className="workspace">
         <aside className="editor">
-          <label className="text-label" htmlFor="text">
-            {t('textLabel')}
-          </label>
-          <textarea
-            id="text"
-            dir="auto"
-            value={state.text}
-            placeholder={t('textPlaceholder')}
-            onChange={(e) => dispatch({ type: 'setText', text: e.target.value })}
-            rows={9}
-          />
+          <div className="text-input">
+            <label className="text-label" htmlFor="text">
+              {t('textLabel')}
+            </label>
+            <textarea
+              id="text"
+              dir="auto"
+              value={state.text}
+              placeholder={t('textPlaceholder')}
+              onChange={(e) => dispatch({ type: 'setText', text: e.target.value })}
+              rows={9}
+            />
+          </div>
           <Controls settings={state.settings} dispatch={dispatch} />
         </aside>
         <section className="preview" aria-label={t('preview')}>
