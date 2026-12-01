@@ -1,0 +1,62 @@
+import type { Dictionary } from './en'
+
+export const ar: Dictionary = {
+  appName: 'قلم',
+  tagline: 'نص مطبوع ← خط يد واقعي',
+  uiLanguage: 'لغة الواجهة',
+  textLabel: 'النص',
+  textPlaceholder: 'اكتب أو الصق نصًا بالعبرية أو الإنجليزية أو كليهما…',
+  preview: 'معاينة',
+  pageOf: 'صفحة {n} من {total}',
+  loadingFonts: 'جارٍ تحميل الخطوط…',
+
+  sectionFonts: 'خط اليد',
+  fontLatin: 'خط الإنجليزية',
+  fontHebrew: 'خط العبرية',
+  textSize: 'حجم الكتابة',
+
+  sectionRealism: 'الواقعية',
+  rotation: 'ميلان الحروف',
+  baselineWobble: 'تموّج السطر',
+  sizeVariation: 'تفاوت الحجم',
+  spacingVariation: 'تفاوت المسافات',
+  inkVariation: 'تفاوت الحبر',
+  seed: 'البذرة',
+  seedHint: 'البذرة نفسها تعطي الخط نفسه.',
+  shuffle: 'خلط',
+  resetRealism: 'إعادة ضبط',
+
+  sectionInk: 'الحبر',
+  inkBlue: 'أزرق',
+  inkBlack: 'أسود',
+  inkCustom: 'مخصص',
+
+  sectionPaper: 'الورق',
+  paperLined: 'مسطّر',
+  paperGrid: 'مربعات',
+  paperBlank: 'فارغ',
+  lineSpacing: 'تباعد الأسطر',
+  marginTop: 'الهامش العلوي',
+  marginBottom: 'الهامش السفلي',
+  marginStart: 'الهامش الأيسر',
+  marginEnd: 'الهامش الأيمن',
+  marginRule: 'خط الهامش الأحمر',
+
+  export: 'تصدير',
+  exportTitle: 'تصدير الصفحة',
+  exportPng: 'صور PNG',
+  exportPngHint: 'صورة لكل صفحة (ملف zip عند وجود أكثر من صفحة).',
+  exportPdf: 'مستند PDF',
+  exportPdfHint: 'جميع الصفحات في ملف PDF واحد بحجم A4، جاهز للطباعة.',
+  exportQuality: 'الجودة',
+  qualityStandard: 'عادية',
+  qualityHigh: 'عالية',
+  download: 'تنزيل',
+  cancel: 'إلغاء',
+  exporting: 'جارٍ التحضير…',
+
+  mm: 'مم',
+  footer: 'من تطوير محمد محاجنة · مفتوح المصدر على GitHub',
+  sampleText:
+    'Dear diary,\nToday I finally finished my handwriting app. It even mixes languages: שלום לכולם!\n\nהיום כתבתי 3 עמודים ב-React ו-TypeScript, והכול עובד מהדפדפן.\nTry changing the sliders and watch the letters come alive.',
+}

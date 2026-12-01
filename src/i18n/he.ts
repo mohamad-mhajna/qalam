@@ -1,0 +1,62 @@
+import type { Dictionary } from './en'
+
+export const he: Dictionary = {
+  appName: 'Qalam',
+  tagline: 'טקסט מוקלד ← כתב יד אמיתי',
+  uiLanguage: 'שפת הממשק',
+  textLabel: 'הטקסט שלך',
+  textPlaceholder: 'הקלידו או הדביקו עברית, אנגלית או את שתיהן…',
+  preview: 'תצוגה מקדימה',
+  pageOf: 'עמוד {n} מתוך {total}',
+  loadingFonts: 'טוען גופנים…',
+
+  sectionFonts: 'כתב יד',
+  fontLatin: 'גופן לאנגלית',
+  fontHebrew: 'גופן לעברית',
+  textSize: 'גודל הכתב',
+
+  sectionRealism: 'מראה טבעי',
+  rotation: 'הטיית אותיות',
+  baselineWobble: 'גלישה מהשורה',
+  sizeVariation: 'שונות בגודל',
+  spacingVariation: 'שונות ברווחים',
+  inkVariation: 'שונות בדיו',
+  seed: 'זרע אקראיות',
+  seedHint: 'אותו זרע – אותו כתב יד.',
+  shuffle: 'ערבוב',
+  resetRealism: 'איפוס',
+
+  sectionInk: 'דיו',
+  inkBlue: 'כחול',
+  inkBlack: 'שחור',
+  inkCustom: 'מותאם',
+
+  sectionPaper: 'נייר',
+  paperLined: 'שורות',
+  paperGrid: 'משבצות',
+  paperBlank: 'חלק',
+  lineSpacing: 'מרווח שורות',
+  marginTop: 'שוליים עליונים',
+  marginBottom: 'שוליים תחתונים',
+  marginStart: 'שוליים שמאליים',
+  marginEnd: 'שוליים ימניים',
+  marginRule: 'קו שוליים אדום',
+
+  export: 'ייצוא',
+  exportTitle: 'ייצוא הדף',
+  exportPng: 'תמונות PNG',
+  exportPngHint: 'תמונה לכל עמוד (קובץ zip כשיש יותר מעמוד אחד).',
+  exportPdf: 'מסמך PDF',
+  exportPdfHint: 'כל העמודים ב-PDF אחד בגודל A4, מוכן להדפסה.',
+  exportQuality: 'איכות',
+  qualityStandard: 'רגילה',
+  qualityHigh: 'גבוהה',
+  download: 'הורדה',
+  cancel: 'ביטול',
+  exporting: 'מכין…',
+
+  mm: 'מ״מ',
+  footer: 'נבנה על ידי מוחמד מחאג׳נה · קוד פתוח ב-GitHub',
+  sampleText:
+    'יומן יקר,\nהיום סוף סוף סיימתי את אפליקציית כתב היד שלי. היא אפילו משלבת שפות: Hello world!\n\nכתבתי 3 עמודים ב-React ו-TypeScript, והכול רץ בדפדפן.\nנסו להזיז את המחוונים ותראו איך האותיות מתעוררות לחיים.',
+}

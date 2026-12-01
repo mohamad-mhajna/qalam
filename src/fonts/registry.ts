@@ -12,8 +12,12 @@ export function getGlyphSource(id: string): GlyphSource {
   return sources.get(id) ?? sources.values().next().value!
 }
 
-/** Downloads whatever font subsets are needed to draw `text` with the given fonts. */
-export async function ensureFontsLoaded(fontIds: Iterable<string>, text: string): Promise<void> {
+/**
+ * Downloads whatever font subsets are needed to draw `text` with the given
+ * fonts. Resolves to `true` when new font data arrived.
+ */
+export async function ensureFontsLoaded(fontIds: Iterable<string>, text: string): Promise<boolean> {
   const unique = new Set(fontIds)
-  await Promise.all([...unique].map((id) => sources.get(id)?.ensureLoaded(text)))
+  const results = await Promise.all([...unique].map((id) => sources.get(id)?.ensureLoaded(text) ?? false))
+  return results.some(Boolean)
 }

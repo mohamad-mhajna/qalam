@@ -1,3 +1,107 @@
+import { useEffect, useReducer, useState, type Dispatch } from 'react'
+import { Controls } from '../components/Controls'
+import { ExportDialog } from '../components/ExportDialog'
+import { Preview } from '../components/Preview'
+import { UI_LANGUAGES, useI18n, type UiLanguage } from '../i18n/context'
+import { I18nProvider } from '../i18n/I18nProvider'
+import { loadInitialState, reducer, saveState, type Action, type AppState } from './state'
+import { useDocumentLayout } from './useDocumentLayout'
+
+const REPO_URL = 'https://github.com/mohamad-mhajna/qalam'
+
 export function App() {
-  return <h1>Qalam</h1>
+  const [state, dispatch] = useReducer(reducer, undefined, loadInitialState)
+  useEffect(() => saveState(state), [state])
+
+  return (
+    <I18nProvider lang={state.uiLang}>
+      <Workspace state={state} dispatch={dispatch} />
+    </I18nProvider>
+  )
+}
+
+function Workspace({ state, dispatch }: { state: AppState; dispatch: Dispatch<Action> }) {
+  const { t } = useI18n()
+  const { layout } = useDocumentLayout(state.text, state.settings)
+  const [exportOpen, setExportOpen] = useState(false)
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <div className="brand">
+          <Logo />
+          <div>
+            <h1>{t('appName')}</h1>
+            <p>{t('tagline')}</p>
+          </div>
+        </div>
+        <div className="topbar-actions">
+          <select
+            aria-label={t('uiLanguage')}
+            value={state.uiLang}
+            onChange={(e) => dispatch({ type: 'setUiLang', lang: e.target.value as UiLanguage })}
+          >
+            {UI_LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.label}
+              </option>
+            ))}
+          </select>
+          <button type="button" className="btn primary" onClick={() => setExportOpen(true)} disabled={!layout}>
+            {t('export')}
+          </button>
+        </div>
+      </header>
+
+      <main className="workspace">
+        <aside className="editor">
+          <label className="text-label" htmlFor="text">
+            {t('textLabel')}
+          </label>
+          <textarea
+            id="text"
+            dir="auto"
+            value={state.text}
+            placeholder={t('textPlaceholder')}
+            onChange={(e) => dispatch({ type: 'setText', text: e.target.value })}
+            rows={9}
+          />
+          <Controls settings={state.settings} dispatch={dispatch} />
+        </aside>
+        <section className="preview" aria-label={t('preview')}>
+          <Preview layout={layout} settings={state.settings} />
+        </section>
+      </main>
+
+      <footer className="footer">
+        <a href={REPO_URL} target="_blank" rel="noreferrer">
+          {t('footer')}
+        </a>
+      </footer>
+
+      <ExportDialog
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        layout={layout}
+        settings={state.settings}
+      />
+    </div>
+  )
+}
+
+function Logo() {
+  return (
+    <svg className="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="var(--paper)" />
+      <path
+        d="M14 44c6-2 10-14 16-14s4 12 10 12 8-18 12-22"
+        fill="none"
+        stroke="var(--ink)"
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M12 52h40" stroke="var(--rule)" strokeWidth="2" />
+    </svg>
+  )
 }

@@ -31,7 +31,7 @@ export const FONTS: readonly FontDefinition[] = [
     label: 'Indie Flower',
     scripts: ['latin'],
     weight: 400,
-    metrics: { scale: 0.86, baselineShift: 0.02 },
+    metrics: { scale: 0.96, baselineShift: 0.02 },
     credit: { designer: 'Kimberly Geswein', license: 'OFL-1.1', url: 'https://fonts.google.com/specimen/Indie+Flower' },
   },
   {
@@ -40,7 +40,7 @@ export const FONTS: readonly FontDefinition[] = [
     label: 'Gveret Levin · גברת לוין',
     scripts: ['hebrew', 'latin'],
     weight: 400,
-    metrics: { scale: 0.95, baselineShift: 0 },
+    metrics: { scale: 0.8, baselineShift: 0 },
     credit: { designer: 'Alef Alef Alef', license: 'OFL-1.1', url: 'https://fonts.google.com/specimen/Gveret+Levin' },
   },
   {

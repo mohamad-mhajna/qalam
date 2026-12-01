@@ -41,13 +41,15 @@ export class FontGlyphSource implements GlyphSource {
    * Makes sure the font files covering `text` are downloaded. Fontsource splits
    * fonts by unicode-range, so we ask for exactly the characters we will draw.
    * Measurements taken before a subset arrived are stale, so the cache resets.
+   * Resolves to `true` if anything new was loaded (callers should re-layout).
    */
-  async ensureLoaded(text: string): Promise<void> {
+  async ensureLoaded(text: string): Promise<boolean> {
     const missing = [...new Set(text)].filter((c) => !this.loadedChars.has(c))
-    if (missing.length === 0) return
-    await document.fonts.load(this.font(REFERENCE_SIZE), missing.join(''))
+    if (missing.length === 0) return false
     for (const c of missing) this.loadedChars.add(c)
+    await document.fonts.load(this.font(REFERENCE_SIZE), missing.join(''))
     this.cache.clear()
+    return true
   }
 
   measure(text: string, sizePx: number): number {

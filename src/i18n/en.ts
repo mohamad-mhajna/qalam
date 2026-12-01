@@ -1,0 +1,62 @@
+export const en = {
+  appName: 'Qalam',
+  tagline: 'Typed text → realistic handwriting',
+  uiLanguage: 'Interface language',
+  textLabel: 'Your text',
+  textPlaceholder: 'Type or paste Hebrew, English, or both…',
+  preview: 'Preview',
+  pageOf: 'Page {n} of {total}',
+  loadingFonts: 'Loading fonts…',
+
+  sectionFonts: 'Handwriting',
+  fontLatin: 'English font',
+  fontHebrew: 'Hebrew font',
+  textSize: 'Text size',
+
+  sectionRealism: 'Realism',
+  rotation: 'Letter rotation',
+  baselineWobble: 'Baseline wobble',
+  sizeVariation: 'Size variation',
+  spacingVariation: 'Spacing variation',
+  inkVariation: 'Ink variation',
+  seed: 'Seed',
+  seedHint: 'Same seed, same handwriting.',
+  shuffle: 'Shuffle',
+  resetRealism: 'Reset',
+
+  sectionInk: 'Ink',
+  inkBlue: 'Blue',
+  inkBlack: 'Black',
+  inkCustom: 'Custom',
+
+  sectionPaper: 'Paper',
+  paperLined: 'Lined',
+  paperGrid: 'Grid',
+  paperBlank: 'Blank',
+  lineSpacing: 'Line spacing',
+  marginTop: 'Top margin',
+  marginBottom: 'Bottom margin',
+  marginStart: 'Left margin',
+  marginEnd: 'Right margin',
+  marginRule: 'Red margin line',
+
+  export: 'Export',
+  exportTitle: 'Export your page',
+  exportPng: 'PNG images',
+  exportPngHint: 'One image per page (a .zip when there is more than one page).',
+  exportPdf: 'PDF document',
+  exportPdfHint: 'All pages in a single A4 PDF, ready to print.',
+  exportQuality: 'Quality',
+  qualityStandard: 'Standard',
+  qualityHigh: 'High',
+  download: 'Download',
+  cancel: 'Cancel',
+  exporting: 'Preparing…',
+
+  mm: 'mm',
+  footer: 'Made by Mohamad Mahajna · Open source on GitHub',
+  sampleText:
+    'Dear diary,\nToday I finally finished my handwriting app. It even mixes languages: שלום לכולם!\n\nהיום כתבתי 3 עמודים ב-React ו-TypeScript, והכול עובד מהדפדפן.\nTry changing the sliders on the left and watch the letters come alive.',
+}
+
+export type Dictionary = { [K in keyof typeof en]: string }

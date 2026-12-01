@@ -16,6 +16,12 @@ export interface Piece {
   level: number
   fontId: string
   isSpace: boolean
+  /**
+   * Draw with the canvas in RTL mode. Only for multi-character pieces at an odd
+   * level (e.g. a joined Arabic word): single characters are already mirrored
+   * and placed in visual order, and an RTL canvas would mirror brackets again.
+   */
+  drawRtl: boolean
   /** Width of the inked glyph(s), including size jitter. */
   glyphWidth: number
   /** Horizontal space consumed, including spacing jitter. */
@@ -95,14 +101,16 @@ export function itemizeParagraph(
     for (const seg of rendererFor(runScript).segment(runText, source, size)) {
       const offset = runStart + seg.offset
       const jitter = pieceJitter(settings.realism, paragraphIndex, offset)
-      const glyphText = runLevel % 2 === 1 && seg.text.length === 1 ? mirror(seg.text) : seg.text
+      const rtl = runLevel % 2 === 1
+      const single = seg.text.length === 1
       const glyphWidth = seg.advance * jitter.scale
       word.push({
-        text: glyphText,
+        text: rtl && single ? mirror(seg.text) : seg.text,
         script: runScript,
         level: runLevel,
         fontId,
         isSpace: false,
+        drawRtl: rtl && !single,
         glyphWidth,
         advance: Math.max(glyphWidth * 0.75, glyphWidth + jitter.spacing * fontSize),
         jitter,
@@ -132,6 +140,7 @@ export function itemizeParagraph(
         level: levels[index],
         fontId,
         isSpace: true,
+        drawRtl: false,
         glyphWidth: 0,
         advance: Math.max(base * 0.5, width),
         jitter: NO_JITTER,
