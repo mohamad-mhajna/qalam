@@ -1,7 +1,9 @@
+import { FileUp } from 'lucide-react'
 import { useState, type DragEvent } from 'react'
 import { IMPORT_ACCEPT, ImportError, readTextFromFile, type ImportProblem } from '../import/importFile'
 import { useI18n } from '../i18n/context'
 import type { Dictionary } from '../i18n/en'
+import { Icon } from './Icon'
 
 const PROBLEM_MESSAGE: Record<ImportProblem, keyof Dictionary> = {
   unsupported: 'importUnsupported',
@@ -52,7 +54,8 @@ export function TextInput({ text, edited, onChange }: Props) {
           {t('textLabel')}
         </label>
         <label className="btn ghost small">
-          📄 {t('openFile')}
+          <Icon as={FileUp} />
+          {t('openFile')}
           <input
             type="file"
             accept={IMPORT_ACCEPT}

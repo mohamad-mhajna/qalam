@@ -1,6 +1,8 @@
+import { ArrowDown, ArrowUp } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import type { HandwritingGlyph, ScannedPngGlyph } from '../../handwriting/types'
 import { useI18n } from '../../i18n/context'
+import { Icon } from '../Icon'
 
 export interface GlyphEdit {
   removed: boolean
@@ -57,10 +59,10 @@ export function GlyphReview({
             </button>
             <div className="glyph-nudge">
               <button type="button" aria-label={t('hwRaise')} disabled={edit.removed} onClick={() => onEdit(source, { ...edit, nudgeEm: edit.nudgeEm + NUDGE })}>
-                ↑
+                <Icon as={ArrowUp} />
               </button>
               <button type="button" aria-label={t('hwLower')} disabled={edit.removed} onClick={() => onEdit(source, { ...edit, nudgeEm: edit.nudgeEm - NUDGE })}>
-                ↓
+                <Icon as={ArrowDown} />
               </button>
             </div>
           </div>

@@ -1,8 +1,10 @@
+import { Download } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { DocumentLayout } from '../engine/layout'
 import type { DocumentSettings } from '../engine/settings'
 import { exportPdf, exportPng, type ExportFormat, type ExportQuality } from '../export/exportDocument'
 import { useI18n } from '../i18n/context'
+import { Icon } from './Icon'
 import { Segmented } from './ui'
 
 interface Props {
@@ -77,6 +79,7 @@ export function ExportDialog({ open, onClose, layout, settings }: Props) {
           {t('cancel')}
         </button>
         <button type="button" className="btn primary" onClick={run} disabled={busy || !layout}>
+          <Icon as={Download} />
           {busy ? t('exporting') : t('download')}
         </button>
       </div>

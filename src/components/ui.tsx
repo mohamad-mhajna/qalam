@@ -1,9 +1,14 @@
+import { ChevronDown } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
+import { Icon } from './Icon'
 
 export function Section({ title, children, defaultOpen = true }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
   return (
     <details className="section" open={defaultOpen}>
-      <summary>{title}</summary>
+      <summary>
+        {title}
+        <Icon as={ChevronDown} />
+      </summary>
       <div className="section-body">{children}</div>
     </details>
   )

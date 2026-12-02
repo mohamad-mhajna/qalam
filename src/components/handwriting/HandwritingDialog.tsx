@@ -1,3 +1,4 @@
+import { Camera, Check, CircleAlert, Download, FileUp, ImageUp, LoaderCircle, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { download } from '../../export/download'
 import { normalizeGlyphs } from '../../handwriting/normalize'
@@ -10,6 +11,7 @@ import { SHEETS } from '../../handwriting/template/sheets'
 import type { HandwritingGlyph, ScannedPngGlyph, SheetDefinition } from '../../handwriting/types'
 import { useI18n, UI_LANGUAGES } from '../../i18n/context'
 import type { Dictionary } from '../../i18n/en'
+import { Icon } from '../Icon'
 import { Slider } from '../ui'
 import { GlyphReview, type GlyphEdit } from './GlyphReview'
 
@@ -165,6 +167,7 @@ export function HandwritingDialog({ open, onClose, onUse }: Props) {
       <header className="hw-header">
         <h2>{t('hwTitle')}</h2>
         <button type="button" className="btn ghost" onClick={onClose}>
+          <Icon as={X} />
           {t('hwClose')}
         </button>
       </header>
@@ -191,6 +194,7 @@ export function HandwritingDialog({ open, onClose, onUse }: Props) {
           ))}
         </div>
         <button type="button" className="btn" disabled={chosenSheets.size === 0} onClick={downloadTemplate}>
+          <Icon as={Download} />
           {t('hwDownloadTemplate')}
         </button>
       </section>
@@ -200,10 +204,12 @@ export function HandwritingDialog({ open, onClose, onUse }: Props) {
         <p className="hint">{t('hwStep2Hint')}</p>
         <div className="hw-upload">
           <label className="btn">
+            <Icon as={ImageUp} />
             {t('hwChoosePhotos')}
             <input type="file" accept="image/*" multiple hidden onChange={(e) => void onPhotos(e.target.files).then(() => (e.target.value = ''))} />
           </label>
           <label className="btn ghost hw-camera">
+            <Icon as={Camera} />
             {t('hwTakePhoto')}
             <input type="file" accept="image/*" capture="environment" hidden onChange={(e) => void onPhotos(e.target.files).then(() => (e.target.value = ''))} />
           </label>
@@ -212,7 +218,7 @@ export function HandwritingDialog({ open, onClose, onUse }: Props) {
           <ul className="hw-status" aria-live="polite">
             {statuses.map((s) => (
               <li key={s.key} className={s.state}>
-                {s.state === 'ok' ? '✓ ' : s.state === 'error' ? '✗ ' : '… '}
+                <Icon as={s.state === 'ok' ? Check : s.state === 'error' ? CircleAlert : LoaderCircle} />
                 {s.text}
               </li>
             ))}
@@ -255,7 +261,7 @@ export function HandwritingDialog({ open, onClose, onUse }: Props) {
             {sets.map((s) => (
               <li key={s.id}>
                 <span className="hw-saved-name">
-                  {s.name} <small>{t('hwGlyphCount', { count: s.glyphCount })}</small>
+                  <bdi>{s.name}</bdi> <small>{t('hwGlyphCount', { count: s.glyphCount })}</small>
                 </span>
                 <span className="hw-saved-actions">
                   <button type="button" className="btn" onClick={() => (onUse(s), onClose())}>
@@ -273,6 +279,7 @@ export function HandwritingDialog({ open, onClose, onUse }: Props) {
           </ul>
         )}
         <label className="btn ghost">
+          <Icon as={FileUp} />
           {t('hwImport')}
           <input type="file" accept=".qalam,application/zip" hidden onChange={(e) => void onImport(e.target.files).then(() => (e.target.value = ''))} />
         </label>

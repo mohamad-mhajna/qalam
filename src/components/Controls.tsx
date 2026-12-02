@@ -1,3 +1,4 @@
+import { PenLine, RotateCcw, Shuffle } from 'lucide-react'
 import type { Dispatch } from 'react'
 import type { Action } from '../app/state'
 import { INK_PRESETS } from '../engine/defaults'
@@ -8,6 +9,7 @@ import { resolveFonts } from '../fonts/resolveFonts'
 import { useHandwriting } from '../handwriting/store/useHandwriting'
 import { useI18n } from '../i18n/context'
 import { percent } from './format'
+import { Icon } from './Icon'
 import { Section, Segmented, Select, Slider, Toggle } from './ui'
 
 interface Props {
@@ -22,7 +24,7 @@ export function Controls({ settings, dispatch, onOpenHandwriting }: Props) {
   const { t } = useI18n()
   const { sets } = useHandwriting()
   const fontOptions = (script: Script) => [
-    { group: t('myHandwriting'), options: sets.filter((s) => s.partialScripts.includes(script)).map((s) => ({ value: s.fontId, label: `✍️ ${s.name}` })) },
+    { group: t('myHandwriting'), options: sets.filter((s) => s.partialScripts.includes(script)).map((s) => ({ value: s.fontId, label: s.name })) },
     { group: t('bundledFonts'), options: fontsForScript(script).map((f) => ({ value: f.id, label: f.label })) },
   ]
   const { realism, paper, typography, ink } = settings
@@ -54,7 +56,8 @@ export function Controls({ settings, dispatch, onOpenHandwriting }: Props) {
           onChange={(fontId) => dispatch({ type: 'setFont', script: 'hebrew', fontId })}
         />
         <button type="button" className="btn hw-open" onClick={onOpenHandwriting}>
-          ✍️ {t('hwOpen')}
+          <Icon as={PenLine} />
+          {t('hwOpen')}
         </button>
         <Slider
           label={t('textSize')}
@@ -92,9 +95,11 @@ export function Controls({ settings, dispatch, onOpenHandwriting }: Props) {
               onChange={(e) => setRealism({ seed: e.target.value })}
             />
             <button type="button" className="btn" onClick={() => setRealism({ seed: randomSeed() })}>
+              <Icon as={Shuffle} />
               {t('shuffle')}
             </button>
             <button type="button" className="btn ghost" onClick={() => dispatch({ type: 'resetRealism' })}>
+              <Icon as={RotateCcw} />
               {t('resetRealism')}
             </button>
           </div>

@@ -112,6 +112,8 @@ render.ts      paper + each piece drawn with its seeded rotation / wobble / scal
 - [`jsPDF`](https://github.com/parallax/jsPDF) for PDF and [`fflate`](https://github.com/101arrowz/fflate) for zipping PNGs. Both are loaded only when you export.
 - Mozilla's [`pdf.js`](https://github.com/mozilla/pdf.js) (Apache-2.0) to read text from PDFs, loaded only when you open one
 - [Fontsource](https://fontsource.org) for self-hosted fonts, split into unicode-range subsets
+- [IBM Plex Sans](https://github.com/IBM/plex) (Latin, Hebrew and Arabic, OFL 1.1) for the interface, and [Lucide](https://lucide.dev) icons (ISC)
+- Interface design pass guided by the [unslop](https://github.com/heydamir/unslop) skill by Damir Sokolovsky (CC BY 4.0): a school-notebook direction with warm paper neutrals, one ink-blue accent, and the notebook's red margin rule as the signature detail
 - **Vitest** for unit tests, **oxlint** for linting
 - **GitHub Actions → GitHub Pages** for CI and deployment
 
@@ -167,6 +169,8 @@ All fonts are licensed under the [SIL Open Font License 1.1](https://openfontlic
 | [Amatic SC](https://fonts.google.com/specimen/Amatic+SC) | Hebrew | Vernon Adams, Ben Nathan (Hebrew) | OFL 1.1 |
 
 The same list lives in code in [`src/fonts/catalog.ts`](src/fonts/catalog.ts).
+
+The interface itself is set in [IBM Plex Sans](https://github.com/IBM/plex), [IBM Plex Sans Hebrew](https://github.com/IBM/plex) and [IBM Plex Sans Arabic](https://github.com/IBM/plex) by Mike Abbink and Bold Monday for IBM (OFL 1.1).
 
 ## Roadmap
 
