@@ -31,6 +31,7 @@ export const ar: Dictionary = {
   baselineWobble: 'تموّج السطر',
   sizeVariation: 'تفاوت الحجم',
   spacingVariation: 'تفاوت المسافات',
+  shapeVariation: 'تفاوت شكل الحروف',
   inkVariation: 'تفاوت الحبر',
   seed: 'البذرة',
   seedHint: 'البذرة نفسها تعطي الخط نفسه',

@@ -31,6 +31,7 @@ export const he: Dictionary = {
   baselineWobble: 'גלישה מהשורה',
   sizeVariation: 'שונות בגודל',
   spacingVariation: 'שונות ברווחים',
+  shapeVariation: 'שונות בצורת האותיות',
   inkVariation: 'שונות בדיו',
   seed: 'זרע אקראיות',
   seedHint: 'אותו זרע, אותו כתב יד',

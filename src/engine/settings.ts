@@ -8,6 +8,8 @@ export interface RealismSettings {
   sizeVariation: number
   spacingVariation: number
   inkVariation: number
+  /** Reshapes each copy of a letter (slant, stretch, bend, pen pressure). */
+  shapeVariation: number
 }
 
 export type PaperStyle = 'lined' | 'grid' | 'blank'

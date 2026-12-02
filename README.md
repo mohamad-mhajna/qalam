@@ -19,7 +19,7 @@ Runs entirely in your browser. No server, no uploads, no sign-up.
 ## Features
 
 - 🖋️ **Your own handwriting.** Print a template, fill it in, photograph it, and Qalam turns your letters into a font. This runs entirely in the browser; [see below](#your-own-handwriting).
-- ✍️ **Looks handwritten, not typeset.** Each letter gets its own rotation, size, spacing and ink density, and every line drifts gently off the rule the way a real hand does.
+- ✍️ **Looks handwritten, not typeset.** Repeated letters never look stamped: each letter has several drawn forms, with strokes that bend, pen pressure that thickens them and ink that thins out, and every copy also gets its own slant, proportions, rotation, size and spacing. Each line drifts gently off the rule the way a real hand does.
 - 🔁 **Reproducible.** Randomness is seeded: the same text and seed always give the same page. Editing one paragraph doesn't reshuffle the others.
 - 🔀 **Real bidirectional text.** Uses the full Unicode Bidi Algorithm (UAX #9). Direction is detected per paragraph, so `אני אוהב React (מאוד)` renders correctly, including numbers, punctuation and mirrored brackets.
 - 🔤 **Six bundled handwriting fonts.** Three for English, three for Hebrew, all under the SIL Open Font License and self-hosted.
@@ -88,6 +88,8 @@ layout.ts      itemize: words → runs (same script + bidi level) → ScriptRend
  │             paginate: lines snap to ruled-line baselines, overflow → new A4 page
  ▼
 render.ts      paper + each piece drawn with its seeded rotation / wobble / scale / opacity
+warp.ts        letter forms: bend, pen pressure and ink fade baked per letter (cached),
+               then slant and stretch per copy
 ```
 
 ### The pieces that make it extensible

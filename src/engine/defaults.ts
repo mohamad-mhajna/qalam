@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS: DocumentSettings = {
     sizeVariation: 0.35,
     spacingVariation: 0.3,
     inkVariation: 0.35,
+    shapeVariation: 0.6,
   },
   paper: {
     style: 'lined',

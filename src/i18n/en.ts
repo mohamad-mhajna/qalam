@@ -29,6 +29,7 @@ export const en = {
   baselineWobble: 'Baseline wobble',
   sizeVariation: 'Size variation',
   spacingVariation: 'Spacing variation',
+  shapeVariation: 'Letter shape variation',
   inkVariation: 'Ink variation',
   seed: 'Seed',
   seedHint: 'Same seed, same handwriting',

@@ -6,7 +6,7 @@ import { fakeSource } from './testing'
 
 const calm: DocumentSettings = {
   ...DEFAULT_SETTINGS,
-  realism: { seed: 's', rotation: 0, baselineWobble: 0, sizeVariation: 0, spacingVariation: 0, inkVariation: 0 },
+  realism: { seed: 's', rotation: 0, baselineWobble: 0, sizeVariation: 0, spacingVariation: 0, inkVariation: 0, shapeVariation: 0 },
 }
 const layout = (text: string, s: DocumentSettings = calm) => layoutDocument(text, s, () => fakeSource)
 const visualText = (text: string, line = 0) =>

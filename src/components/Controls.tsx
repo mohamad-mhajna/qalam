@@ -37,6 +37,7 @@ export function Controls({ settings, dispatch, onOpenHandwriting }: Props) {
     ['baselineWobble', 'baselineWobble'],
     ['sizeVariation', 'sizeVariation'],
     ['spacingVariation', 'spacingVariation'],
+    ['shapeVariation', 'shapeVariation'],
     ['inkVariation', 'inkVariation'],
   ]
 
