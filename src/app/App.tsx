@@ -3,6 +3,7 @@ import { Controls } from '../components/Controls'
 import { ExportDialog } from '../components/ExportDialog'
 import { HandwritingDialog } from '../components/handwriting/HandwritingDialog'
 import { Preview } from '../components/Preview'
+import { TextInput } from '../components/TextInput'
 import { UI_LANGUAGES, useI18n, type UiLanguage } from '../i18n/context'
 import { I18nProvider } from '../i18n/I18nProvider'
 import { loadInitialState, reducer, saveState, type Action, type AppState } from './state'
@@ -57,19 +58,7 @@ function Workspace({ state, dispatch }: { state: AppState; dispatch: Dispatch<Ac
 
       <main className="workspace">
         <aside className="editor">
-          <div className="text-input">
-            <label className="text-label" htmlFor="text">
-              {t('textLabel')}
-            </label>
-            <textarea
-              id="text"
-              dir="auto"
-              value={state.text}
-              placeholder={t('textPlaceholder')}
-              onChange={(e) => dispatch({ type: 'setText', text: e.target.value })}
-              rows={9}
-            />
-          </div>
+          <TextInput text={state.text} edited={state.textEdited} onChange={(text) => dispatch({ type: 'setText', text })} />
           <Controls settings={state.settings} dispatch={dispatch} onOpenHandwriting={() => setHandwritingOpen(true)} />
         </aside>
         <section className="preview" aria-label={t('preview')}>

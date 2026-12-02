@@ -28,6 +28,7 @@ Runs entirely in your browser. No server, no uploads, no sign-up.
 - 🖨️ **Export.** Choose a multi-page A4 **PDF** or **PNG** images (one per page, zipped) at standard or print quality.
 - 🌍 **Interface in English, עברית and العربية**, with a full RTL layout.
 - 📱 **Responsive.** On phones the preview sits right below the text box.
+- 📄 **Open Word documents.** Load a `.docx` (or `.txt`) with the button or by dragging it in, and it's rewritten by hand. Paragraphs, line breaks, tabs, bullet and numbered lists, and table cells come through. The file is read in the browser and never uploaded.
 - 💾 Remembers your text and settings in the browser.
 
 <table>
@@ -127,7 +128,7 @@ npm run dev        # http://localhost:5173/qalam/
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server with hot reload |
-| `npm test` | Unit tests (bidi, wrapping, pagination, seeding, scanner, normalisation, archive, i18n, state) |
+| `npm test` | Unit tests (bidi, wrapping, pagination, seeding, scanner, normalisation, archive, .docx import, i18n, state) |
 | `npm run lint` | oxlint |
 | `npm run build` | Type-check and production build into `dist/` |
 | `npm run preview` | Serve the production build locally |
@@ -147,6 +148,7 @@ src/
 ├── export/       PNG / ZIP / PDF export
 ├── fonts/        Font catalog (with credits), GlyphSource interface, registry
 ├── handwriting/  Custom handwriting: template, scanner (worker), glyph source, storage
+├── import/       Word (.docx) / text import, a dependency-free OOXML text extractor
 └── i18n/         en / he / ar dictionaries and provider
 ```
 
