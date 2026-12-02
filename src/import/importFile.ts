@@ -1,6 +1,6 @@
 import { docxToText } from './docx'
 
-export type ImportProblem = 'unsupported' | 'legacyDoc' | 'tooLarge' | 'unreadable' | 'empty'
+export type ImportProblem = 'unsupported' | 'legacyDoc' | 'tooLarge' | 'unreadable' | 'empty' | 'scannedPdf' | 'lockedPdf'
 
 export class ImportError extends Error {
   readonly problem: ImportProblem
@@ -13,9 +13,9 @@ export class ImportError extends Error {
 const MAX_FILE_BYTES = 30 * 1024 * 1024
 
 /** File types the "Open file" button accepts. */
-export const IMPORT_ACCEPT = '.docx,.txt,.md,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+export const IMPORT_ACCEPT = '.docx,.pdf,.txt,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
-/** Reads a Word (.docx) or plain-text file into the text box's contents. */
+/** Reads a Word (.docx), PDF or plain-text file into the text box's contents. */
 export async function readTextFromFile(file: File): Promise<string> {
   const name = file.name.toLowerCase()
   if (file.size > MAX_FILE_BYTES) throw new ImportError('tooLarge')
@@ -24,6 +24,14 @@ export async function readTextFromFile(file: File): Promise<string> {
     try {
       text = await docxToText(new Uint8Array(await file.arrayBuffer()))
     } catch {
+      throw new ImportError('unreadable')
+    }
+  } else if (name.endsWith('.pdf') || file.type === 'application/pdf') {
+    const { pdfToText, PdfError } = await import('./pdf')
+    try {
+      text = await pdfToText(new Uint8Array(await file.arrayBuffer()))
+    } catch (err) {
+      if (err instanceof PdfError) throw new ImportError(err.reason === 'password' ? 'lockedPdf' : 'scannedPdf')
       throw new ImportError('unreadable')
     }
   } else if (name.endsWith('.txt') || name.endsWith('.md') || file.type === 'text/plain') {

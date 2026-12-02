@@ -9,6 +9,8 @@ const PROBLEM_MESSAGE: Record<ImportProblem, keyof Dictionary> = {
   tooLarge: 'importTooLarge',
   unreadable: 'importUnreadable',
   empty: 'importEmpty',
+  scannedPdf: 'importScannedPdf',
+  lockedPdf: 'importLockedPdf',
 }
 
 interface Props {
